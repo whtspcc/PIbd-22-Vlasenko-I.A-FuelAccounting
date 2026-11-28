@@ -1,24 +1,44 @@
-﻿namespace FuelAccounting.Entities
-{
-    public class Route
-    {
-        public int Id { get; private set; }
-        public string Name { get; private set; } = string.Empty;
-        public string StartPoint { get; private set; } = string.Empty;
-        public string EndPoint { get; private set; } = string.Empty;
-        public double Distance { get; private set; }
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-        public static Route CreateEntity(int id, string name, string startPoint,
-            string endPoint, double distance)
+namespace FuelAccounting.Entities;
+
+public class Route
+{
+    [Key]
+    [Column("id")]
+    public int Id { get; internal set; }
+
+    [Column("car_id")]
+    public int CarId { get; internal set; }
+
+    [Required]
+    [Column("name")]
+    public string Name { get; internal set; } = string.Empty;
+
+    [Column("start_point")]
+    public string StartPoint { get; internal set; } = string.Empty;
+
+    [Column("end_point")]
+    public string EndPoint { get; internal set; } = string.Empty;
+
+    [Column("distance")]
+    public double Distance { get; internal set; }
+
+    [ForeignKey(nameof(CarId))]
+    public Car Car { get; internal set; } = null!;
+
+    public static Route CreateEntity(int id, int carId, string name,
+        string startPoint, string endPoint, double distance)
+    {
+        return new Route
         {
-            return new Route
-            {
-                Id = id,
-                Name = name ?? string.Empty,
-                StartPoint = startPoint ?? string.Empty,
-                EndPoint = endPoint ?? string.Empty,
-                Distance = distance
-            };
-        }
+            Id = id,
+            CarId = carId,
+            Name = name ?? string.Empty,
+            StartPoint = startPoint ?? string.Empty,
+            EndPoint = endPoint ?? string.Empty,
+            Distance = distance
+        };
     }
 }
