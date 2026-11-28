@@ -6,7 +6,7 @@ public interface ICarRepository
 {
     IEnumerable<Car> ReadCars();
 
-    Car ReadCarById(int id);
+    Car? ReadCarById(int id);
 
     void CreateCar(Car car);
 

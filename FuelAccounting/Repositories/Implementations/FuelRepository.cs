@@ -1,33 +1,62 @@
-﻿using FuelAccounting.Entities;
+﻿using FuelAccounting.Data;
 using FuelAccounting.Entities;
-using FuelAccounting.Entities.Enums;
+using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 namespace FuelAccounting.Repositories.Implementations;
 
 internal class FuelRepository : IFuelRepository
 {
-    public void CreateFuel(Fuel fuel)
-    {
-        throw new NotImplementedException();
-    }
+    private readonly DataContext _context;
+    private readonly ILogger _logger;
 
-    public void DeleteFuel(int id)
+    public FuelRepository(DataContext context, ILogger logger)
     {
-        throw new NotImplementedException();
-    }
-
-    public Fuel ReadFuelById(int id)
-    {
-        return Fuel.CreateEntity(0, FuelType.None, string.Empty, string.Empty);
+        _context = context;
+        _logger = logger;
     }
 
     public IEnumerable<Fuel> ReadFuels()
     {
-        return [];
+        _logger.Information("Чтение списка топлива");
+        return _context.Fuels.AsNoTracking().ToList();
+    }
+
+    public Fuel ReadFuelById(int id)
+    {
+        _logger.Information("Чтение топлива с Id {Id}", id);
+        return _context.Fuels.AsNoTracking().FirstOrDefault(f => f.Id == id);
+    }
+
+    public void CreateFuel(Fuel fuel)
+    {
+        _logger.Information("Создание топлива {Name}", fuel.Name);
+        _context.Fuels.Add(fuel);
+        _context.SaveChanges();
     }
 
     public void UpdateFuel(Fuel fuel)
     {
-        throw new NotImplementedException();
+        _logger.Information("Изменение топлива с Id {Id}", fuel.Id);
+        _context.Fuels.Update(fuel);
+        _context.SaveChanges();
+    }
+
+    public void DeleteFuel(int id)
+    {
+        _logger.Information("Удаление топлива с Id {Id}", id);
+        var fuel = _context.Fuels.Find(id)
+            ?? throw new InvalidOperationException($"Топливо с Id {id} не найдено");
+        _context.Fuels.Remove(fuel);
+
+        try
+        {
+            _context.SaveChanges();
+        }
+        catch (DbUpdateException ex)
+        {
+            _logger.Error(ex, "Не удалось удалить топливо с Id {Id}", id);
+            throw new InvalidOperationException("Нельзя удалить топливо: оно используется в записях");
+        }
     }
 }

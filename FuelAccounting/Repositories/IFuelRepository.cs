@@ -1,5 +1,4 @@
 ﻿using FuelAccounting.Entities;
-using FuelAccounting.Entities;
 
 namespace FuelAccounting.Repositories;
 
@@ -7,7 +6,7 @@ public interface IFuelRepository
 {
     IEnumerable<Fuel> ReadFuels();
 
-    Fuel ReadFuelById(int id);
+    Fuel? ReadFuelById(int id);
 
     void CreateFuel(Fuel fuel);
 

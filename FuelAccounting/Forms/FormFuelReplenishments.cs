@@ -77,7 +77,7 @@ public partial class FormFuelReplenishments : Form
                 .Select(r => new
                 {
                     r.Id,
-                    r.DateReceipt,
+                    DateReceipt = r.DateReceipt.ToLocalTime(),
                     r.DriverId
                 })
                 .ToList();

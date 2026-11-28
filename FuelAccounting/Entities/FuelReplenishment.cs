@@ -1,26 +1,34 @@
-﻿using FuelAccounting.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace FuelAccounting.Entities;
 
 public class FuelReplenishment
 {
-    public int Id { get; private set; }
+    [Key]
+    [Column("id")]
+    public int Id { get; internal set; }
 
-    public int DriverId { get; private set; }
+    [Column("driver_id")]
+    public int DriverId { get; internal set; }
 
-    public DateTime DateReceipt { get; private set; }
+    [Column("date_receipt")]
+    public DateTime DateReceipt { get; internal set; }
 
-    public IEnumerable<FuelReplenishmentItem> FuelFuelReplenishments { get; private set; } = [];
+    [ForeignKey(nameof(DriverId))]
+    public Driver Driver { get; internal set; } = null!;
+
+    public List<FuelReplenishmentItem> Items { get; internal set; } = new();
 
     public static FuelReplenishment CreateOperation(int id, int driverId,
-        IEnumerable<FuelReplenishmentItem> fuelFuelReplenishments)
+        IEnumerable<FuelReplenishmentItem> items)
     {
         return new FuelReplenishment
         {
             Id = id,
             DriverId = driverId,
-            DateReceipt = DateTime.Now,
-            FuelFuelReplenishments = fuelFuelReplenishments
+            DateReceipt = DateTime.UtcNow,
+            Items = items.ToList()
         };
     }
 }

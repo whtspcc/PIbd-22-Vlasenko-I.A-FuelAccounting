@@ -1,5 +1,4 @@
-﻿// Forms/FormFuelingCars.cs
-using FuelAccounting.Repositories;
+﻿using FuelAccounting.Repositories;
 using Unity;
 
 namespace FuelAccounting.Forms;
@@ -46,7 +45,7 @@ public partial class FormFuelingCars : Form
                 .Select(f => new
                 {
                     f.Id,
-                    f.FuelingDate,
+                    FuelingDate = f.FuelingDate.ToLocalTime(),
                     f.DriverId,
                     f.CarId,
                     f.FuelId,
