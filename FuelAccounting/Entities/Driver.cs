@@ -1,16 +1,25 @@
-﻿using FuelAccounting.Entities.Enums;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using FuelAccounting.Entities.Enums;
 
 namespace FuelAccounting.Entities;
 
 public class Driver
 {
-    public int Id { get; private set; }
+    [Key]
+    [Column("id")]
+    public int Id { get; internal set; }
 
-    public string FirstName { get; private set; } = string.Empty;
+    [Required]
+    [Column("first_name")]
+    public string FirstName { get; internal set; } = string.Empty;
 
-    public string LastName { get; private set; } = string.Empty;
+    [Required]
+    [Column("last_name")]
+    public string LastName { get; internal set; } = string.Empty;
 
-    public CarCategory CarCategory { get; private set; }
+    [Column("car_category")]
+    public CarCategory CarCategory { get; internal set; }
 
     public static Driver CreateEntity(int id, string first, string last,
         CarCategory carCategory)

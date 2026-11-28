@@ -1,5 +1,7 @@
+using FuelAccounting.Data;
 using FuelAccounting.Repositories;
 using FuelAccounting.Repositories.Implementations;
+using Serilog;
 using Unity;
 using Unity.Lifetime;
 
@@ -13,15 +15,21 @@ namespace FuelAccounting
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             Application.Run(CreateContainer().Resolve<FormFuelAccounting>());
         }
 
         private static IUnityContainer CreateContainer()
         {
+            var logger = new LoggerConfiguration()
+                .MinimumLevel.Debug()
+                .WriteTo.File("Logs/log-.txt", rollingInterval: RollingInterval.Day)
+                .CreateLogger();
+
             var container = new UnityContainer();
+
+            container.RegisterInstance<ILogger>(logger);
+            container.RegisterType<DataContext>(new TransientLifetimeManager());
 
             container.RegisterType<ICarRepository, CarRepository>(new TransientLifetimeManager());
             container.RegisterType<IDriverRepository, DriverRepository>(new TransientLifetimeManager());

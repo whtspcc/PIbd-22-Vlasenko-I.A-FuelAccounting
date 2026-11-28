@@ -1,4 +1,7 @@
-﻿namespace FuelAccounting.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace FuelAccounting.Entities;
 
 // класс связка, здесь и реализовывается связь многие-ко-многим,
 // т.е. водитель через FuelingCar связан с несколькими автомобилями, а автомобиль связан с несколькими водителями
@@ -6,17 +9,33 @@
 // а одна и та же пара может встречаться во многих записях.
 public class FuelingCar
 {
-    public int Id { get; private set; }
+    [Key]
+    [Column("id")]
+    public int Id { get; internal set; }
 
-    public int FuelId { get; private set; }
+    [Column("fuel_id")]
+    public int FuelId { get; internal set; }
 
-    public int DriverId { get; private set; }
+    [Column("driver_id")]
+    public int DriverId { get; internal set; }
 
-    public int CarId { get; private set; }
+    [Column("car_id")]
+    public int CarId { get; internal set; }
 
-    public DateTime FuelingDate { get; private set; }
+    [Column("fueling_date")]
+    public DateTime FuelingDate { get; internal set; }
 
-    public double Liters { get; private set; }
+    [Column("liters")]
+    public double Liters { get; internal set; }
+
+    [ForeignKey(nameof(FuelId))]
+    public Fuel Fuel { get; internal set; } = null!;
+
+    [ForeignKey(nameof(DriverId))]
+    public Driver Driver { get; internal set; } = null!;
+
+    [ForeignKey(nameof(CarId))]
+    public Car Car { get; internal set; } = null!;
 
     public static FuelingCar CreateOperation(int id, int fuelId, int driverId,
         int carId, double liters)
@@ -27,7 +46,7 @@ public class FuelingCar
             FuelId = fuelId,
             DriverId = driverId,
             CarId = carId,
-            FuelingDate = DateTime.Now,
+            FuelingDate = DateTime.UtcNow,
             Liters = liters
         };
     }
