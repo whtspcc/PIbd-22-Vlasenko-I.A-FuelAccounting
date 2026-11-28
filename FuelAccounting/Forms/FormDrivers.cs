@@ -15,6 +15,7 @@ public partial class FormDrivers : Form
         _driverRepository = driverRepository ?? throw new ArgumentNullException(nameof(driverRepository));
         _container = container ?? throw new ArgumentNullException(nameof(container));
 
+        Load += FormDrivers_Load;
         buttonAdd.Click += buttonAdd_Click;
         buttonEdit.Click += buttonEdit_Click;
         buttonDelete.Click += buttonDelete_Click;
